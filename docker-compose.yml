@@ -1,0 +1,38 @@
+services:
+
+  frontend:
+    build: ./frontend
+    container_name: week4-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    networks:
+      - devops-network
+
+  backend:
+    build: ./backend
+    container_name: week4-backend
+    environment:
+      APP_MESSAGE: "Backend is connected and working!"
+    expose:
+      - "5000"
+    depends_on:
+      - database
+    networks:
+      - devops-network
+
+  database:
+    image: redis:alpine
+    container_name: week4-database
+    volumes:
+      - redis-data:/data
+    networks:
+      - devops-network
+
+volumes:
+  redis-data:
+
+networks:
+  devops-network:
+    driver: bridge
